@@ -26,8 +26,8 @@ As an API client, I want to list all tasks created so far, so that I can show th
 - **AC-001.4** Given the service is running, when a client sends `POST /tasks` with a `due_date` that is not a calendar date in `YYYY-MM-DD` form (for example `"15.01.2027"`, `"2027-02-30"` or `"tomorrow"`), then the response is `422`, no task is created, and the error names the field `due_date`.
 - **AC-001.5** Given tasks "A", "B" and "C" were created in that order, when a client sends `GET /tasks`, then the response is `200` with a JSON array of exactly those three tasks, oldest first, each with `id`, `title` and `due_date` as returned on creation. (smoke)
 - **AC-001.6** Given no task has been created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
-- **AC-001.7** Given tasks were created and the service is then restarted, when a client sends `GET /tasks`, then the response is `200` with `[]`.
-- **AC-001.8** Given the service already holds 10,000 tasks, when a client sends a valid `POST /tasks`, then the response is `409` with a message saying the task limit of 10,000 is reached, and `GET /tasks` still returns 10,000 tasks.
+- ~~**AC-001.7**~~ superseded by AC-002.1 on 2026-12-17: Given tasks were created and the service is then restarted, when a client sends `GET /tasks`, then the response is `200` with `[]`.
+- ~~**AC-001.8**~~ superseded by AC-002.6 on 2026-12-17: Given the service already holds 10,000 tasks, when a client sends a valid `POST /tasks`, then the response is `409` with a message saying the task limit of 10,000 is reached, and `GET /tasks` still returns 10,000 tasks.
 
 ## Non-goals
 
@@ -65,3 +65,5 @@ As an API client, I want to list all tasks created so far, so that I can show th
 - 2026-12-17 approved
 - 2026-12-17 building
 - 2026-12-17 done
+- 2026-12-17 AC-001.7 superseded by AC-002.1
+- 2026-12-17 AC-001.8 superseded by AC-002.6
