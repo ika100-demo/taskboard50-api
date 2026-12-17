@@ -1,7 +1,7 @@
 ---
 spec_id: 002-persist-tasks-in-postgres
 title: Persist tasks in Postgres
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard50-gitops:001-persist-tasks-in-postgres-and-show-and
@@ -159,3 +159,4 @@ The request/response shapes and the 422 validation of spec 001 stay unchanged (s
 - 2026-12-17 approved
 - 2026-12-17 building
 - 2026-12-17 amended: AC-002.7 (guard) covers the unchanged 001 validation and empty-list behaviour (answer from the system ship; no task changes)
+- 2026-12-17 done
