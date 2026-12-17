@@ -87,21 +87,26 @@ def test_concurrent_creates_through_two_processes_keep_ids_unique(  # AC-002.3
 
 
 @pytest.fixture()
-def outage(
-    postgres_url: str, tasks_table: None, make_store: Callable[..., Any]
-) -> Iterator[OutageProxy]:
-    """The app talks to Postgres through a proxy that the test can cut."""
+def proxy(postgres_url: str, tasks_table: None) -> Iterator[OutageProxy]:
+    """A proxy in front of the test database that the test can cut."""
+    with OutageProxy.for_url(postgres_url) as outage_proxy:
+        yield outage_proxy
+
+
+def _attach(proxy: OutageProxy, make_store: Callable[..., Any]) -> OutageProxy:
+    """Make the app talk to Postgres through the proxy (in the test body, so a missing store
+    class is a failed assertion, not a setup error)."""
     from taskboard50_api.tasks.store import get_task_store  # noqa: PLC0415
 
-    with OutageProxy.for_url(postgres_url) as proxy:
-        store = make_store(proxy.url)
-        app.dependency_overrides[get_task_store] = lambda: store
-        yield proxy
+    store = make_store(proxy.url)
+    app.dependency_overrides[get_task_store] = lambda: store
+    return proxy
 
 
 def test_database_down_answers_503_and_creates_nothing(  # AC-002.4
-    client: TestClient, outage: OutageProxy, task_store: Any
+    client: TestClient, proxy: OutageProxy, make_store: Callable[..., Any], task_store: Any
 ) -> None:
+    outage = _attach(proxy, make_store)
     assert client.post("/tasks", json={"title": "before"}).status_code == 201
     outage.cut()
     for send in (
@@ -118,8 +123,9 @@ def test_database_down_answers_503_and_creates_nothing(  # AC-002.4
 
 
 def test_database_down_at_the_first_request_answers_503(  # AC-002.4
-    client: TestClient, outage: OutageProxy
+    client: TestClient, proxy: OutageProxy, make_store: Callable[..., Any]
 ) -> None:
+    outage = _attach(proxy, make_store)
     outage.cut()
     started = time.monotonic()
     response = client.get("/tasks")
@@ -129,8 +135,9 @@ def test_database_down_at_the_first_request_answers_503(  # AC-002.4
 
 
 def test_ready_follows_the_database_and_health_stays_ok(  # AC-002.5
-    client: TestClient, outage: OutageProxy
+    client: TestClient, proxy: OutageProxy, make_store: Callable[..., Any]
 ) -> None:
+    outage = _attach(proxy, make_store)
     assert client.get("/ready").status_code == 200
     outage.cut()
     assert client.get("/ready").status_code == 503

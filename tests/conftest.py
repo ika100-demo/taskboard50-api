@@ -81,7 +81,11 @@ def make_store() -> Iterator[Callable[..., Any]]:
     stores: list[Any] = []
 
     def factory(url: str, *, max_tasks: int = MAX_TASKS) -> Any:
-        store = TaskStore(url, max_tasks=max_tasks)
+        try:
+            store = TaskStore(url, max_tasks=max_tasks)
+        except TypeError as exc:
+            msg = f"TaskStore must accept a conninfo and max_tasks: {exc}"
+            raise AssertionError(msg) from exc
         stores.append(store)
         return store
 
