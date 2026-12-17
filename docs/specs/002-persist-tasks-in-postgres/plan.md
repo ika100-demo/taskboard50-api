@@ -1,7 +1,7 @@
 ---
 spec_id: 002-persist-tasks-in-postgres
 shape: service-python
-spec_hash: d751a876ced8
+spec_hash: 7dd686ecc8a3
 summary: Postgres-backed TaskStore (psycopg 3 pool, self-created schema, locked id and limit), 503 on outage, database readiness
 tasks:
   - id: t1
@@ -20,7 +20,7 @@ tasks:
   - id: t2
     title: Replace the in-memory TaskStore with the Postgres store and its test harness
     files: [src/taskboard50_api/tasks/store.py, tests/test_task_store.py, tests/conftest.py]
-    covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.6]
+    covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.6, AC-002.7]
     parallel_safe: true
     depends_on: [t1]
   - id: t3

@@ -139,6 +139,7 @@ The request/response shapes and the 422 validation of spec 001 stay unchanged (s
 - **AC-002.4** Given the database cannot be reached, when a client sends `POST /tasks` or `GET /tasks`, then the response is `503` with JSON `{"detail": "Tasks are temporarily unavailable. Try again later."}` within 5 seconds and no task is created (system AC-001.3)
 - **AC-002.5** Given the database cannot be reached, when the platform calls `/ready`, then it answers `503` until the database is reachable again and then `200`, while `/health` keeps answering `200` (system AC-001.3)
 - **AC-002.6** Given the database holds 10,000 tasks, when a client sends a valid `POST /tasks` through either of two processes, then the response is `409` with JSON `{"detail": "Task limit of 10,000 reached"}` and `GET /tasks` still returns exactly 10,000 tasks (system AC-001.9) (replaces AC-001.8)
+- **AC-002.7** Given the Postgres-backed store, when a client sends `POST /tasks` with an invalid `title` or `due_date`, or `GET /tasks` on an empty database, then the `422` validation errors and the empty list `[]` are the same as in spec 001 (system A2) (guard)
 
 ## Non-goals
 
@@ -157,3 +158,4 @@ The request/response shapes and the 422 validation of spec 001 stay unchanged (s
 - 2026-12-17 created from the system plan, with its criteria (spec 147)
 - 2026-12-17 approved
 - 2026-12-17 building
+- 2026-12-17 amended: AC-002.7 (guard) covers the unchanged 001 validation and empty-list behaviour (answer from the system ship; no task changes)

@@ -60,7 +60,7 @@ def test_create_task_with_null_due_date(client: TestClient) -> None:  # AC-001.2
         {"title": "x" * 201},
     ],
 )
-def test_invalid_title_rejected(client: TestClient, payload: dict[str, Any]) -> None:  # AC-001.3
+def test_invalid_title_rejected(client: TestClient, payload: dict[str, Any]) -> None:  # AC-002.7
     response = client.post("/tasks", json=payload)
     assert response.status_code == 422
     assert "title" in _locs(response)
@@ -84,7 +84,7 @@ def test_title_of_200_chars_accepted(client: TestClient) -> None:  # AC-001.3
         "2027-01-15T10:00:00Z",
     ],
 )
-def test_invalid_due_date_rejected(client: TestClient, due: Any) -> None:  # AC-001.4
+def test_invalid_due_date_rejected(client: TestClient, due: Any) -> None:  # AC-002.7
     response = client.post("/tasks", json={"title": "Valid", "due_date": due})
     assert response.status_code == 422
     assert "due_date" in _locs(response)
@@ -104,7 +104,7 @@ def test_list_in_creation_order(client: TestClient) -> None:  # AC-001.5
     assert [t["title"] for t in response.json()] == ["A", "B", "C"]
 
 
-def test_list_empty(client: TestClient) -> None:  # AC-001.6
+def test_list_empty(client: TestClient) -> None:  # AC-002.7
     response = client.get("/tasks")
     assert response.status_code == 200
     assert response.json() == []
