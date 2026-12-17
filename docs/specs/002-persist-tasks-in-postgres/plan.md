@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t4
     title: Document the database variables and retire the in-memory notes of spec 001
     files: [docs/env-vars.md, docs/project-notes.md, docs/specs/001-create-and-list-in-memory-tasks/spec.md]
