@@ -31,7 +31,7 @@ As an API client, I want to list all tasks created so far, so that I can show th
 
 ## Non-goals
 
-- Persistent storage; tasks survive no restart and are not shared between replicas.
+- ~~Persistent storage; tasks survive no restart and are not shared between replicas.~~ superseded by spec 002 on 2026-12-17
 - Reading, updating, completing or deleting a single task.
 - Filtering, sorting options, search or pagination of the list.
 - Authentication or access control: anyone who can reach the service may create and list tasks (decided 2026-12-17).
@@ -47,7 +47,7 @@ As an API client, I want to list all tasks created so far, so that I can show th
 - **A5** The list is ordered by creation, oldest first (other option: by due date, or newest first; affects AC-001.5).
 - **A6** Unknown extra fields in the create request are ignored (other option: rejected with `422`; affects AC-001.1).
 - **A7** The store holds at most 10,000 tasks to keep memory bounded; beyond that creation answers `409` (other option: no limit, or evicting the oldest task; affects AC-001.8).
-- **A8** All tasks are lost on restart, and each replica holds its own tasks (other option: persistent storage in a later spec; affects AC-001.7).
+- ~~**A8** All tasks are lost on restart, and each replica holds its own tasks (other option: persistent storage in a later spec; affects AC-001.7).~~ superseded by spec 002 on 2026-12-17
 
 ## Open questions
 
@@ -67,3 +67,4 @@ As an API client, I want to list all tasks created so far, so that I can show th
 - 2026-12-17 done
 - 2026-12-17 AC-001.7 superseded by AC-002.1
 - 2026-12-17 AC-001.8 superseded by AC-002.6
+- 2026-12-17 non-goal "Persistent storage" and assumption A8 struck, superseded by spec 002
