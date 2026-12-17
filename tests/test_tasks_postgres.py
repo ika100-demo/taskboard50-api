@@ -62,6 +62,32 @@ def test_two_processes_share_tasks_and_ids(  # AC-002.3
 
 
 @pytest.mark.usefixtures("tasks_table")
+@pytest.mark.parametrize("creator", [0, 1])
+def test_next_id_is_highest_existing_id_plus_one(  # AC-002.3
+    client: TestClient,
+    task_store: Any,
+    make_store: Callable[..., Any],
+    postgres_url: str,
+    creator: int,
+) -> None:
+    import psycopg  # noqa: PLC0415
+
+    from taskboard50_api.tasks.store import get_task_store  # noqa: PLC0415
+
+    with psycopg.connect(postgres_url, autocommit=True) as conn:
+        conn.execute("INSERT INTO tasks (id, title) VALUES (1, 'a'), (5, 'b')")
+    stores = [task_store, make_store(postgres_url)]
+    app.dependency_overrides[get_task_store] = lambda: stores[creator]
+    response = client.post("/tasks", json={"title": "c"})
+    assert response.status_code == 201
+    assert response.json()["id"] == 6  # not count + 1 (3)
+    app.dependency_overrides[get_task_store] = lambda: stores[1 - creator]
+    response = client.post("/tasks", json={"title": "d"})
+    assert response.json()["id"] == 7
+    assert [t["id"] for t in client.get("/tasks").json()] == [1, 5, 6, 7]
+
+
+@pytest.mark.usefixtures("tasks_table")
 def test_concurrent_creates_through_two_processes_keep_ids_unique(  # AC-002.3
     task_store: Any, make_store: Callable[..., Any], postgres_url: str
 ) -> None:
