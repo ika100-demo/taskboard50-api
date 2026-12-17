@@ -24,6 +24,7 @@ tasks:
     covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.6, AC-002.7]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t3
     title: Answer 503 on database outage, database readiness and lifespan
     files: [src/taskboard50_api/tasks/api.py, src/taskboard50_api/tasks/__init__.py, src/taskboard50_api/tasks/schemas.py, src/taskboard50_api/main.py, tests/test_task_schemas.py]
