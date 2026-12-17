@@ -1,7 +1,7 @@
 ---
 spec_id: 001-create-and-list-in-memory-tasks
 title: Create and list in-memory tasks
-status: draft
+status: approved
 priority: P1
 shape: service-python
 ---
@@ -62,3 +62,4 @@ As an API client, I want to list all tasks created so far, so that I can show th
 - 2026-12-17 created
 - 2026-12-17 priority P1 proposed: P1: normal bug or feature
 - 2026-12-17 open question on authentication answered (none in this slice); added as a non-goal
+- 2026-12-17 approved
