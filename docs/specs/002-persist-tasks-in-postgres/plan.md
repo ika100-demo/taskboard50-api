@@ -17,6 +17,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Replace the in-memory TaskStore with the Postgres store and its test harness
     files: [src/taskboard50_api/tasks/store.py, tests/test_task_store.py, tests/conftest.py]
