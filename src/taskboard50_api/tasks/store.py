@@ -96,7 +96,8 @@ class TaskStore:
             with self._pool.connection() as conn, conn.transaction():
                 conn.execute("LOCK TABLE tasks IN EXCLUSIVE MODE")
                 row = conn.execute("SELECT count(*), coalesce(max(id), 0) FROM tasks").fetchone()
-                assert row is not None  # noqa: S101
+                if row is None:
+                    raise RuntimeError("task count query returned no row")
                 count, top = row
                 if count >= self._max_tasks:
                     raise TaskLimitReachedError
@@ -105,7 +106,8 @@ class TaskStore:
                     " RETURNING id, title, due_date",
                     (top + 1, title, due_date),
                 ).fetchone()
-                assert created is not None  # noqa: S101
+                if created is None:
+                    raise RuntimeError("task insert returned no row")
                 return Task(id=created[0], title=created[1], due_date=created[2])
         except _UNAVAILABLE as err:
             raise TaskStoreUnavailableError(str(err)) from err
@@ -128,7 +130,8 @@ class TaskStore:
                 row = conn.execute("SELECT count(*) FROM tasks").fetchone()
         except _UNAVAILABLE as err:
             raise TaskStoreUnavailableError(str(err)) from err
-        assert row is not None  # noqa: S101
+        if row is None:
+            raise RuntimeError("task count query returned no row")
         return int(row[0])
 
     def check(self) -> None:

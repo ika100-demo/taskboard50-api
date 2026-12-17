@@ -25,6 +25,9 @@ class TaskCreate(BaseModel):
         if value.strip() == "":
             msg = "title must not be only whitespace"
             raise ValueError(msg)
+        if "\x00" in value:
+            msg = "title must not contain NUL characters"
+            raise ValueError(msg)
         return value
 
     @field_validator("due_date", mode="before")

@@ -32,6 +32,14 @@ def test_bad_title(title: Any) -> None:
     assert exc.value.errors()[0]["loc"] == ("title",)
 
 
+def test_nul_in_title_is_rejected() -> None:
+    with pytest.raises(ValidationError) as exc:
+        TaskCreate.model_validate({"title": "a\x00b"})
+    error = exc.value.errors()[0]
+    assert error["loc"] == ("title",)
+    assert error["type"] == "value_error"
+
+
 def test_missing_title() -> None:
     with pytest.raises(ValidationError) as exc:
         TaskCreate.model_validate({})
